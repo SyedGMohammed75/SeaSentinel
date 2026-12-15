@@ -13,16 +13,25 @@ SeaSentinel is a dual-branch hybrid machine learning system (**STAG-Net 25% + Se
 | [`SeaSentinel Dashboard.html`](SeaSentinel%20Dashboard.html) | Standalone offline interactive web dashboard (Overview, Fleet Registry, Trajectory Map, Operations, Benchmarks, Simulator, and Power BI views). |
 | [`SeaSentinalHybrid.ipynb`](SeaSentinalHybrid.ipynb) | Main Google Colab notebook for dataset auditing, STAG-Net & Sequence XGBoost training/inference, ensemble evaluation, and artifact export. |
 | [`preprocessing.ipynb`](preprocessing.ipynb) | Preprocessing & feature engineering notebook that converts raw gear CSVs into sequence-ready train/test `.parquet` datasets and scalers. |
-| `Files to be uploaded/` *(or `Files to be uploaded.zip`)* | Required input datasets, trained models, and scalers needed to run `SeaSentinalHybrid.ipynb`. |
+| [`Files.to.be.uploaded.zip` (Release v1.0.0)](https://github.com/SyedGMohammed75/SeaSentinel/releases/tag/v1.0.0) | Required input datasets, trained models, and scalers needed to run `SeaSentinalHybrid.ipynb` (hosted in GitHub Releases due to GitHub's 100 MB file limit). |
 
 ---
 
 ## Important: Setup Before Running `SeaSentinalHybrid.ipynb`
 
 > [!IMPORTANT]
-> **Before running any cell in `SeaSentinalHybrid.ipynb`**, you **must upload all files inside `Files to be uploaded` directly into `/content/`** (for example, in Google Colab's root `/content/` directory — **not** nested inside a subfolder). If you downloaded `Files to be uploaded.zip`, extract it first and upload its contents to `/content/`.
+> **Before running any cell in `SeaSentinalHybrid.ipynb`**, download [`Files.to.be.uploaded.zip`](https://github.com/SyedGMohammed75/SeaSentinel/releases/download/v1.0.0/Files.to.be.uploaded.zip) from the [v1.0.0 Release](https://github.com/SyedGMohammed75/SeaSentinel/releases/tag/v1.0.0) and **extract/upload all 10 files inside it directly into `/content/`** (for example, in Google Colab's root `/content/` directory — **not** nested inside a subfolder).
 
-Required files in `/content/`:
+### Quick Setup in Google Colab
+
+Run this cell first in Colab before running any cell in `SeaSentinalHybrid.ipynb`:
+
+```python
+!wget -O /content/Files.to.be.uploaded.zip https://github.com/SyedGMohammed75/SeaSentinel/releases/download/v1.0.0/Files.to.be.uploaded.zip
+!unzip -j -o /content/Files.to.be.uploaded.zip -d /content/
+```
+
+Or download [`Files.to.be.uploaded.zip`](https://github.com/SyedGMohammed75/SeaSentinel/releases/download/v1.0.0/Files.to.be.uploaded.zip), unzip it locally, and upload these 10 files directly to `/content/`:
 
 - **Preprocessed splits:**
   - `train.parquet`
@@ -37,8 +46,6 @@ Required files in `/content/`:
   - `SeaSentinel_Final_XGBoost_Model.json`
   - `SeaSentinel_Final_Scaler.pkl`
   - `scaler.pkl`
-
-*(Tip: If uploading the `.zip` directly into Colab `/content/`, you can unzip it right away with `!unzip -j "/content/Files to be uploaded.zip" -d /content/` before executing Cell 0.)*
 
 ---
 
